@@ -1,0 +1,85 @@
+import streamlit as st
+from datetime import date
+
+st.set_page_config(page_title="University Admission Portal", layout="wide")
+
+st.title("University Admission Portal")
+
+name = st.sidebar.text_input("Applicant Name")
+father_name = st.sidebar.text_input("Father Name")
+age = st.sidebar.number_input("Age", 15, 50, 18)
+dob = st.sidebar.date_input("Date of Birth", value=date(2006, 10, 1))
+gender = st.sidebar.selectbox("Gender", ["Male", "Female"])
+city = st.sidebar.text_input("City")
+
+inter_marks = st.sidebar.number_input("Intermediate Marks", 0, 1100, 800)
+matric_marks = st.sidebar.number_input("Matriculation Marks", 0, 1100, 800)
+
+degree = st.sidebar.selectbox(
+    "Degree Program",
+    ["BS AI", "BS CS", "BS IT", "BS DS", "BS SE"]
+)
+
+hostel = st.sidebar.checkbox("Hostel Required")
+skill = st.sidebar.slider("Technical Skill Level", 0, 100, 50)
+
+submit = st.sidebar.button("Submit Application")
+
+if submit:
+
+    total_marks = inter_marks + matric_marks
+
+    if inter_marks >= 800:
+        admission_status = "Eligible for Merit Consideration"
+    else:
+        admission_status = "General Admission Category"
+
+    if total_marks >= 1600:
+        scholarship_status = "Approved"
+    else:
+        scholarship_status = "Not Approved"
+
+    hostel_status = "Yes" if hostel else "No"
+
+    if skill <= 30:
+        skill_level = "Beginner"
+    elif skill <= 70:
+        skill_level = "Intermediate"
+    else:
+        skill_level = "Advanced"
+
+    st.success("Application Submitted Successfully")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.subheader("Personal Information")
+        st.write("Applicant Name:", name)
+        st.write("Father Name:", father_name)
+        st.write("Age:", age)
+        st.write("Date of Birth:", dob)
+        st.write("Gender:", gender)
+        st.write("City:", city)
+
+    with col2:
+        st.subheader("Academic Information")
+        st.write("Intermediate Marks:", inter_marks)
+        st.write("Matriculation Marks:", matric_marks)
+        st.write("Degree Program:", degree)
+        st.write("Admission Status:", admission_status)
+        st.write("Scholarship Status:", scholarship_status)
+        st.write("Hostel Required:", hostel_status)
+        st.write("Skill Level:", skill_level)
+
+    st.subheader("Summary")
+
+    metric1, metric2, metric3 = st.columns(3)
+
+    with metric1:
+        st.metric("Total Marks", total_marks)
+
+    with metric2:
+        st.metric("Skill Score", skill)
+
+    with metric3:
+        st.metric("Program", degree)
